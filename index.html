@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه هوشمند | نسخه نهایی</title>
+    <style>
+        :root {
+            --primary-color: #e03e3e;
+            --primary-hover: #c03131;
+            --primary-light: #fee;
+            --price-color: #e03e3e;
+            --badge-bg: #e03e3e;
+            --cart-btn-bg: #e03e3e;
+            --coupon-bg: #27ae60;
+            --coupon-hover: #219a52;
+            --tag-color: #f39c12;
+        }
+        .theme-blue {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-light: #e0f2fe;
+            --price-color: #3b82f6;
+            --badge-bg: #3b82f6;
+            --cart-btn-bg: #3b82f6;
+            --coupon-bg: #10b981;
+            --coupon-hover: #059669;
+            --tag-color: #f59e0b;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            padding-bottom: 80px;
+            margin: 0;
+            transition: background-color 0.3s;
+        }
+        .header {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo { font-size: 20px; font-weight: bold; color: var(--primary-color); transition: color 0.3s; }
+        
+        .nav-menu {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .nav-menu a:hover { color: var(--primary-color); background: #f0f0f0; }
+        
+        .cart-btn {
+            background: var(--cart-btn-bg);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .content-area {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 400px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-filter-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-filter-box input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+            flex: 1;
+            min-width: 120px;
+        }
+        .search-filter-box input:focus { border-color: var(--primary-color); }
+        
+        .sort-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .sort-buttons button {
+            padding: 6px 14px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            background: white;
+            color: #333;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .sort-buttons button:hover { background: #f0f0f0; }
+        .sort-buttons button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transition: 0.3s;
+        }
+        
+        .result-count {
+            font-size: 14px;
+            color: #999;
+            margin-top: 5px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .card {
+            background: #f9f9f9; padding: 20px; border-radius: 15px;
+            width: 160px; text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .card .emoji { font-size: 60px; display: block; margin-bottom: 10px; }
+        .card h3 { font-size: 15px; margin: 5px 0; }
+        .card p { color: var(--price-color); font-weight: bold; font-size: 14px; transition: color 0.3s; }
+        
+        .special-tag {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--tag-color);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 10;
+            transition: background 0.3s;
+        }
+
+        .card-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            background: white;
+            padding: 5px;
+            border-radius: 30px;
+            border: 1px solid #eee;
+        }
+        .card-controls button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .card-controls button:hover { background: var(--primary-hover); }
+        .card-controls .qty-display {
+            font-weight: bold;
+            font-size: 16px;
+            min-width: 20px;
+            text-align: center;
+            color: #333;
+        }
+        .btn-buy {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-buy:hover { background: var(--primary-hover); }
+
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 0; border-bottom: 1px solid #eee;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-weight: bold; }
+        .cart-item-price { color: var(--price-color); font-size: 14px; transition: color 0.3s; }
+        .cart-controls {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .cart-controls button {
+            background: #f0f0f0; border: none;
+            padding: 4px 10px; border-radius: 5px; font-size: 16px; cursor: pointer;
+        }
+        .btn-remove {
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-remove:hover { background: var(--primary-color); color: white; }
+
+        .total-price {
+            text-align: left; font-weight: bold; margin-top: 15px; font-size: 18px;
+            border-top: 2px solid #eee; padding-top: 15px;
+        }
+        .total-price span { color: var(--price-color); transition: color 0.3s; }
+
+        .coupon-box {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .coupon-box input {
+            flex: 1; padding: 10px; border: 1px solid #ddd;
+            border-radius: 8px; font-size: 14px; min-width: 100px;
+        }
+        .coupon-box button {
+            background: var(--coupon-bg);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .coupon-box button:hover { background: var(--coupon-hover); }
+        .coupon-msg { font-size: 14px; margin: 5px 0; }
+        .coupon-msg.success { color: var(--coupon-bg); }
+        .coupon-msg.error { color: var(--primary-color); }
+
+        #reviewsSection {
+            margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px;
+        }
+        .review-form {
+            display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin: 0 auto;
+        }
+        .review-form input, .review-form textarea {
+            padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; width: 100%;
+        }
+        .review-form button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .review-form button:hover { background: var(--primary-hover); }
+        .review-item {
+            background: #f9f9f9; padding: 10px; border-radius: 8px;
+            margin-bottom: 10px; border-right: 4px solid var(--primary-color);
+            transition: border-color 0.3s;
+        }
+        .review-item strong { display: block; color: #333; }
+        .review-item p { margin: 5px 0; color: #666; font-size: 14px; }
+
+        .contact-form {
+            display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto;
+        }
+        .contact-form input, .contact-form textarea {
+            padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; width: 100%;
+        }
+        .contact-form button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .contact-form button:hover { background: var(--primary-hover); }
+
+        .bottom-toolbar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 999;
+            border: 1px solid #eee;
+        }
+        .bottom-toolbar button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .bottom-toolbar button:hover { background: #f0f0f0; }
+        .bottom-toolbar .theme-label { font-size: 13px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">🛒 فروشگاه من</div>
+        <div class="nav-menu">
+            <a onclick="showPage('home')">🏠 صفحه اصلی</a>
+            <a onclick="showPage('contact')">📞 تماس با ما</a>
+            <button class="cart-btn" onclick="showPage('cart')">🛍️ <span id="cartCounter">0</span></button>
+        </div>
+    </div>
+
+    <div class="content-area" id="mainContent"></div>
+
+    <div class="bottom-toolbar">
+        <span class="theme-label">تم سایت:</span>
+        <button onclick="toggleTheme()">🌓</button>
+    </div>
+
+    <script>
+        // ===== محصولات با ایموجی =====
+        const products = [
+            { id: 1, name: 'گوشی موبایل', price: 12000000, emoji: '📱', isSpecial: false },
+            { id: 2, name: 'لپ‌تاپ', price: 35000000, emoji: '💻', isSpecial: true },
+            { id: 3, name: 'هدفون', price: 4500000, emoji: '🎧', isSpecial: false },
+            { id: 4, name: 'ساعت هوشمند', price: 8500000, emoji: '⌚', isSpecial: false },
+            { id: 5, name: 'اسپیکر بلوتوث', price: 3200000, emoji: '🔊', isSpecial: true }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('myShopCart')) || [];
+        let reviews = JSON.parse(localStorage.getItem('myShopReviews')) || [];
+        let discountApplied = false;
+        let currentSort = 'default';
+        let currentTheme = localStorage.getItem('myShopTheme') || 'red';
+
+        function saveData() {
+            localStorage.setItem('myShopCart', JSON.stringify(cart));
+            localStorage.setItem('myShopReviews', JSON.stringify(reviews));
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            if (currentTheme === 'red') {
+                body.classList.add('theme-blue');
+                currentTheme = 'blue';
+            } else {
+                body.classList.remove('theme-blue');
+                currentTheme = 'red';
+            }
+            localStorage.setItem('myShopTheme', currentTheme);
+        }
+
+        if (currentTheme === 'blue') {
+            document.body.classList.add('theme-blue');
+        }
+
+        function showPage(pageName) {
+            const container = document.getElementById('mainContent');
+            let html = '';
+
+            if (pageName === 'home') {
+                html = `<h2 style="text-align:center;">✨ جدیدترین محصولات</h2>
+                        <div class="search-filter-box">
+                            <input type="text" id="searchInput" placeholder="جستجوی محصول..." oninput="filterAndRender()">
+                            <input type="number" id="priceFilter" placeholder="حداکثر قیمت" oninput="filterAndRender()" style="width: 120px;">
+                            <div class="sort-buttons">
+                                <button class="active" onclick="setSort('default')">پیش‌فرض</button>
+                                <button onclick="setSort('price-asc')">ارزان‌ترین</button>
+                                <button onclick="setSort('price-desc')">گران‌ترین</button>
+                            </div>
+                            <div id="resultCount" class="result-count"></div>
+                        </div>
+                        <div class="products" id="productsContainer"></div>
+                        <div id="reviewsSection">
+                            <h3 style="text-align:center;">💬 نظرات شما</h3>
+                            <div id="reviewsList">
+                                ${reviews.length === 0 ? '<p style="text-align:center;color:#999;">هنوز نظری ثبت نشده است.</p>' : 
+                                reviews.map(r => `
+                                    <div class="review-item">
+                                        <strong>${r.name}</strong>
+                                        <p>${r.text}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <br>
+                            <div class="review-form">
+                                <input type="text" id="reviewName" placeholder="نام شما">
+                                <textarea id="reviewText" rows="3" placeholder="نظر شما درباره فروشگاه..."></textarea>
+                                <button onclick="submitReview()">ثبت نظر</button>
+                            </div>
+                            <div style="text-align:center; margin-top:15px;">
+                                <button onclick="clearAllReviews()" style="background:var(--primary-light); color:var(--primary-color); border:1px solid var(--primary-color); padding:5px 15px; border-radius:8px; cursor:pointer;">🗑️ حذف همه نظرات</button>
+                            </div>
+                        </div>`;
+            } 
+            else if (pageName === 'contact') {
+                html = `<h2 style="text-align:center;">📞 ارتباط با ما</h2>
+                        <div class="contact-form">
+                            <input type="text" placeholder="نام و نام خانوادگی">
+                            <input type="email" placeholder="ایمیل شما">
+                            <textarea rows="4" placeholder="پیام شما..."></textarea>
+                            <button onclick="alert('✅ پیام شما ارسال شد!')">ارسال پیام</button>
+                        </div>`;
+            }
+            else if (pageName === 'cart') {
+                html = `<h2 style="text-align:center;">🛍️ سبد خرید شما</h2>
+                        <div id="cartList"></div>
+                        <div id="couponSection">
+                            <div class="coupon-box">
+                                <input type="text" id="couponInput" placeholder="کد تخفیف (OFF10)">
+                                <button onclick="applyCoupon()">اعمال تخفیف</button>
+                            </div>
+                            <div id="couponMessage" class="coupon-msg"></div>
+                        </div>
+                        <div class="total-price">جمع کل: <span id="totalPrice">0</span> تومان</div>
+                        <button style="margin-top:10px; background:var(--coupon-bg); color:white; border:none; padding:10px; border-radius:8px; width:100%; cursor:pointer;" onclick="alert('به درگاه پرداخت متصل می‌شوید...')">💳 پرداخت</button>`;
+            }
+
+            container.innerHTML = html;
+            if (pageName === 'home') {
+                filterAndRender();
+            }
+            if (pageName === 'cart') {
+                renderCartList();
+                if (discountApplied) {
+                    document.getElementById('couponMessage').innerText = '✅ تخفیف ۱۰٪ اعمال شد!';
+                    document.getElementById('couponMessage').className = 'coupon-msg success';
+                }
+            }
+            document.getElementById('cartCounter').innerText = getTotalItems();
+        }
+
+        function setSort(type) {
+            currentSort = type;
+            document.querySelectorAll('.sort-buttons button').forEach(btn => btn.classList.remove('active'));
+            if (type === 'default') document.querySelector('.sort-buttons button:nth-child(1)').classList.add('active');
+            if (type === 'price-asc') document.querySelector('.sort-buttons button:nth-child(2)').classList.add('active');
+            if (type === 'price-desc') document.querySelector('.sort-buttons button:nth-child(3)').classList.add('active');
+            filterAndRender();
+        }
+
+        function filterAndRender() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const maxPrice = document.getElementById('priceFilter').value;
+
+            let filtered = products.filter(p => {
+                const matchName = p.name.toLowerCase().includes(searchText);
+                const matchPrice = maxPrice === '' || p.price <= parseInt(maxPrice);
+                return matchName && matchPrice;
+            });
+
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            document.getElementById('resultCount').innerText = `${filtered.length} محصول پیدا شد`;
+
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = filtered.map(p => {
+                const itemInCart = cart.find(item => item.id === p.id);
+                const qty = itemInCart ? itemInCart.qty : 0;
+                return `
+                    <div class="card">
+                        ${p.isSpecial ? '<div class="special-tag">🔥 پرفروش</div>' : ''}
+                        <span class="emoji">${p.emoji}</span>
+                        <h3>${p.name}</h3>
+                        <p>${p.price.toLocaleString()} تومان</p>
+                        ${qty === 0 ? 
+                            `<button class="btn-buy" onclick="addToCart(${p.id})">🛒 خرید</button>` :
+                            `<div class="card-controls">
+                                <button onclick="changeQtyFromHome(${p.id}, -1)">−</button>
+                                <span class="qty-display">${qty}</span>
+                                <button onclick="changeQtyFromHome(${p.id}, 1)">+</button>
+                            </div>`
+                        }
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function changeQtyFromHome(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index !== -1) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+                discountApplied = false;
+                saveData();
+                document.getElementById('cartCounter').innerText = getTotalItems();
+                filterAndRender();
+            }
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            let existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            discountApplied = false;
+            saveData();
+            document.getElementById('cartCounter').innerText = getTotalItems();
+            filterAndRender();
+        }
+
+        function getTotalItems() {
+            let total = 0;
+            for (let i = 0; i < cart.length; i++) total += cart[i].qty;
+            return total;
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            discountApplied = false;
+            saveData();
+            renderCartList();
+            document.getElementById('cartCounter').innerText = getTotalItems();
+        }
+
+        function removeCompletely(index) {
+            cart.splice(index, 1);
+            discountApplied = false;
+            saveData();
+            renderCartList();
+            document.getElementById('cartCounter').innerText = getTotalItems();
+        }
+
+        function renderCartList() {
+            const list = document.getElementById('cartList');
+            const totalSpan = document.getElementById('totalPrice');
+            const couponMsg = document.getElementById('couponMessage');
+            list.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#999;">سبد خرید شما خالی است.</p>';
+                totalSpan.innerText = '0';
+                if (couponMsg) {
+                    couponMsg.innerText = '';
+                    couponMsg.className = 'coupon-msg';
+                }
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price * item.qty;
+                    list.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.emoji} ${item.name}</div>
+                                <div class="cart-item-price">${item.price.toLocaleString()} تومان</div>
+                            </div>
+                            <div class="cart-controls">
+                                <button onclick="changeQty(${index}, -1)">-</button>
+                                <span style="font-weight:bold; min-width:20px; text-align:center;">${item.qty}</span>
+                                <button onclick="changeQty(${index}, 1)">+</button>
+                                <button class="btn-remove" onclick="removeCompletely(${index})">🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                let finalPrice = total;
+                if (discountApplied) {
+                    finalPrice = Math.round(total * 0.9);
+                    totalSpan.innerHTML = `<span style="text-decoration:line-through; color:#999; font-size:14px;">${total.toLocaleString()}</span> ${finalPrice.toLocaleString()} تومان`;
+                } else {
+                    totalSpan.innerText = total.toLocaleString();
+                }
+            }
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('couponInput').value;
+            const msg = document.getElementById('couponMessage');
+            
+            if (cart.length === 0) {
+                msg.innerText = '❌ سبد خرید خالی است!';
+                msg.className = 'coupon-msg error';
+                return;
+            }
+
+            if (discountApplied) {
+                msg.innerText = '⚠️ تخفیف قبلاً اعمال شده است!';
+                msg.className = 'coupon-msg error';
+                return;
+            }
+
+            if (code === 'OFF10') {
+                discountApplied = true;
+                msg.innerText = '✅ تخفیف ۱۰٪ با موفقیت اعمال شد!';
+                msg.className = 'coupon-msg success';
+                renderCartList();
+            } else {
+                msg.innerText = '❌ کد تخفیف نامعتبر است!';
+                msg.className = 'coupon-msg error';
+            }
+        }
+
+        function submitReview() {
+            const name = document.getElementById('reviewName').value;
+            const text = document.getElementById('reviewText').value;
+            if (name.trim() === '' || text.trim() === '') {
+                alert('لطفاً نام و نظر خود را کامل بنویسید!');
+                return;
+            }
+            reviews.push({ name: name, text: text });
+            saveData();
+            showPage('home');
+        }
+
+        function clearAllReviews() {
+            if (confirm('آیا مطمئن هستید که می‌خواهید همه نظرات را حذف کنید؟')) {
+                reviews = [];
+                saveData();
+                showPage('home');
+            }
+        }
+
+        showPage('home');
+    </script>
+
+</body>
+</html>
